@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Study Buddy — Plan, Focus &amp; Get Unstuck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f3; --surface:#ffffff; --surface2:#eef3ec; --ink:#1a2b22; --muted:#5b6f62; --line:#dce5da;
+  --teal:#0f766e; --teal-dark:#0b5e57; --teal-soft:#d9efe9;
+  --amber:#d97706; --amber-soft:#fef0d6; --amber-ink:#7a3f00;
+  --red:#c2410c; --red-soft:#fde8dd;
+  --blue:#1d4ed8; --blue-soft:#dbe7ff;
+  --pink:#be185d; --pink-soft:#fde2ec;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(26,43,34,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121a16; --surface:#1b2620; --surface2:#222f28; --ink:#eef5f0; --muted:#a7bcb0; --line:#2e4237; --teal:#2dd4bf; --teal-dark:#5eead4; --teal-soft:#143b36; --amber-soft:#3a2a0e; --amber-ink:#fcd9a0; --red-soft:#3d1e10; --blue-soft:#16294d; --pink-soft:#3d1626; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3,.display{font-family:"Nunito",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:var(--teal)}
+button,[role="button"],select,input,textarea{font:inherit}
+button,select,input[type="date"]{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+
+/* Header */
+.hero{padding:28px 0 8px}
+.hero-top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:0;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 62%, var(--teal-soft) 62%);padding:0 4px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:560px;margin:12px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;background:#4ade80;border-radius:50%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.stat b{font-family:"Nunito";font-size:2rem;line-height:1;display:block}
+.stat span{font-size:.9rem;color:var(--muted);font-weight:600}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-top:6px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:1.5rem}.stat span{font-size:.78rem}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card + .card{margin-top:18px}
+.card h2{margin:0;font-size:1.45rem;font-weight:900}
+.card h3{margin:0;font-size:1.05rem;font-weight:900}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.96rem}
+
+/* Form */
+label{font-weight:700;font-size:.9rem;display:block;margin:14px 0 6px}
+input[type="text"],input[type="date"],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+textarea{resize:vertical;min-height:84px}
+.subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{flex:1;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;font-weight:700;cursor:pointer;padding:10px}
+.quick button.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.btn-primary{background:var(--teal);color:#fff;width:100%;margin-top:16px;font-size:1rem}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn-amber{background:var(--amber);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Task list */
+.group{margin-top:20px}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.group-head h3{font-size:.95rem;letter-spacing:.07em;text-transform:uppercase}
+.count{background:var(--surface2);border:1px solid var(--line);padding:2px 9px;border-radius:999px;font-weight:800;font-size:.85rem}
+.group.overdue .group-head h3{color:var(--red)}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 13px;margin-bottom:8px}
+.task.done{opacity:.62}
+.task.done .task-title{text-decoration:line-through}
+.check{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2px solid var(--teal);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:16px;color:#fff;margin-top:1px}
+.check.checked{background:var(--teal)}
+.task-main{flex:1;min-width:0}
+.task-title{font-weight:800;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:.78rem;font-weight:800;padding:4px 8px;border-radius:999px}
+.pill.maths{background:var(--blue-soft);color:var(--blue)} .pill.reading{background:var(--teal-soft);color:var(--teal-dark)} .pill.language{background:var(--pink-soft);color:var(--pink)} .pill.science{background:#e6f4d7;color:#3f6212} .pill.other{background:var(--amber-soft);color:var(--amber-ink)}
+.pill.due{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.del{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;padding:8px;min-width:40px;min-height:40px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);display:block;font-family:"Nunito";font-size:1.05rem;margin-bottom:4px}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:var(--teal);width:0%;transition:width .4s}
+
+/* Timer */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ring{position:relative;width:190px;height:190px;margin:14px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring-bg{stroke:var(--line)} .ring-fg{stroke:var(--teal);transition:stroke-dashoffset .5s linear}
+.time{position:absolute;inset:0;display:grid;place-content:center}
+.time b{font-family:"Nunito";font-size:2.6rem;line-height:1}
+.time span{color:var(--muted);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.presets button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:42px}
+.presets button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer-btns{display:flex;gap:8px;width:100%}
+.timer-btns .btn{flex:1}
+
+/* Helper */
+.tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--line);padding:5px;border-radius:999px;margin:16px 0 4px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:10px 10px;font-weight:800;cursor:pointer;color:var(--muted);min-height:42px}
+.tabs button.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hint-box{margin-top:14px;border-radius:14px;padding:16px;display:none}
+.hint-box.show{display:block}
+.hint-box.hint{background:var(--amber-soft);border:1px solid #f2d492;color:var(--ink)}
+.hint-box.step{background:var(--teal-soft);border:1px solid var(--line)}
+.hint-box.good{background:#dcfce7;border:1px solid #86efac;color:#14532d}
+@media(prefers-color-scheme:dark){.hint-box.good{background:#14301e;color:#bbf7d0}}
+.hint-box p{margin:6px 0}
+.hint-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:900;opacity:.75}
+.helper-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.helper-actions .btn{flex:1;min-width:130px}
+.try-row{display:flex;gap:8px;margin-top:12px}
+.try-row input{flex:1}
+.try-row .btn{width:auto;margin:0}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:18px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="badge"><i></i> Free to use · Open anytime</span>
+        <h1>Homework, <em>sorted.</em><br>Stuck? Learn it step by step.</h1>
+        <p class="lead">Add your homework, tick it off as you go, focus with a study timer, and use the Stuck? helper — it gives you a hint first, not the answer, so you actually learn it.</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="Your progress today">
+      <div class="stat"><b id="statTodo">0</b><span>Still to do</span></div>
+      <div class="stat"><b id="statDone">0</b><span>Finished</span></div>
+      <div class="stat"><b id="statMinutes">0 min</b><span>Studied with timer</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: PLANNER -->
+    <section>
+      <div class="card" id="planner">
+        <h2>📚 My homework</h2>
+        <p class="sub">Add a piece of homework and it will sort itself by when it’s due.</p>
+
+        <form id="addForm">
+          <label for="taskTitle">What do you need to do?</label>
+          <input id="taskTitle" type="text" placeholder="e.g. Maths worksheet — fractions, page 12" autocomplete="off" required />
+
+          <label>Subject</label>
+          <div class="subjects" id="subjectChips" role="group" aria-label="Choose a subject">
+            <button type="button" class="chip" data-subject="Maths" aria-pressed="true">🔢 Maths</button>
+            <button type="button" class="chip" data-subject="Reading" aria-pressed="false">📖 Reading</button>
+            <button type="button" class="chip" data-subject="Language" aria-pressed="false">✏️ Language</button>
+            <button type="button" class="chip" data-subject="Science" aria-pressed="false">🔬 Science</button>
+            <button type="button" class="chip" data-subject="Other" aria-pressed="false">⭐ Other</button>
+          </div>
+
+          <label>Due when?</label>
+          <div class="quick" id="quickDue">
+            <button type="button" data-when="today" class="active">Today</button>
+            <button type="button" data-when="tomorrow">Tomorrow</button>
+            <button type="button" data-when="pick">Pick a date</button>
+          </div>
+          <div id="dateWrap" style="display:none;margin-top:10px">
+            <input id="taskDate" type="date" />
+          </div>
+
+          <button class="btn btn-primary" type="submit">+ Add homework</button>
+        </form>
+
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <p class="small" id="progressText" style="margin:8px 0 0">Add your first piece of homework to get started.</p>
+
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: TIMER + HELPER -->
+    <aside>
+      <div class="card">
+        <h2>⏱️ Study timer</h2>
+        <p class="sub">Pick a time, press start, and just do one piece of homework until it rings.</p>
+        <div class="timer-wrap">
+          <div class="ring" aria-label="Timer">
+            <svg width="190" height="190" viewBox="0 0 190 190">
+              <circle class="ring-bg" cx="95" cy="95" r="84" fill="none" stroke-width="12"/>
+              <circle class="ring-fg" id="ringFg" cx="95" cy="95" r="84" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/>
+            </svg>
+            <div class="time"><div><b id="timeText">25:00</b><br><span id="timeLabel">Ready</span></div></div>
+          </div>
+          <div class="presets" id="presets">
+            <button data-mins="10">10 min</button>
+            <button data-mins="15">15 min</button>
+            <button data-mins="25" class="active">25 min</button>
+            <button data-mins="45">45 min</button>
+          </div>
+          <div class="timer-btns">
+            <button class="btn btn-primary" id="timerToggle" style="margin:0">▶ Start focusing</button>
+            <button class="btn btn-ghost" id="timerReset">Reset</button>
+          </div>
+          <p class="small" style="margin:12px 0 0">Finished sessions add to your total study minutes at the top.</p>
+        </div>
+      </div>
+
+      <div class="card" id="helper">
+        <h2>💡 Stuck? Get a hint</h2>
+        <p class="sub">This helper teaches you — hint first, one step at a time, and the full answer only after you’ve had a real try.</p>
+
+        <div class="tabs" id="helperTabs" role="tablist">
+          <button class="active" data-tab="maths" role="tab">Maths</button>
+          <button data-tab="reading" role="tab">Reading</button>
+          <button data-tab="language" role="tab">Language</button>
+          <button data-tab="other" role="tab">Other</button>
+        </div>
+
+        <!-- MATHS -->
+        <div data-panel="maths">
+          <label for="mathInput">Type your maths problem</label>
+          <input id="mathInput" type="text" placeholder="Try:  48 ÷ 6   or   17 × 4   or   136 + 289" autocomplete="off" />
+          <p class="small">Works with + &nbsp; − &nbsp; × &nbsp; ÷ &nbsp; — use x for × and / for ÷ if you like.</p>
+          <div class="helper-actions">
+            <button class="btn btn-amber" id="mathHintBtn">Give me a hint</button>
+            <button class="btn btn-ghost" id="mathStepBtn" disabled>Show me a step</button>
+          </div>
+          <div class="hint-box hint" id="mathHintBox"><div class="hint-label">Hint</div><p id="mathHintText"></p></div>
+          <div class="hint-box step" id="mathStepBox"><div class="hint-label">Step by step</div><p id="mathStepText"></p></div>
+          <div id="mathTryWrap" style="display:none">
+            <label for="mathTry">Your turn — what do you think the answer is?</label>
+            <div class="try-row">
+              <input id="mathTry" type="text" inputmode="decimal" placeholder="Type your answer" />
+              <button class="btn btn-primary" id="mathCheck" style="margin:0;width:auto">Check</button>
+            </div>
+          </div>
+          <div class="hint-box good" id="mathResultBox"><p id="mathResultText" style="margin:0"></p></div>
+          <button class="btn btn-ghost" id="mathReveal" style="width:100%;margin-top:12px" disabled>Show the full worked answer — only after I’ve tried</button>
+        </div>
+
+        <!-- READING -->
+        <div data-panel="reading" hidden>
+          <label for="readingInput">Paste a sentence or short paragraph you’re stuck on</label>
+          <textarea id="readingInput" placeholder="Paste it here…"></textarea>
+          <label for="readingQ">What is the question asking you?</label>
+          <input id="readingQ" type="text" placeholder="e.g. Why did the character feel nervous?" />
+          <div class="helper-actions">
+            <button class="btn btn-amber" id="readingHintBtn">Give me a hint</button>
+            <button class="btn btn-ghost" id="readingStepBtn" disabled>Next reading step</button>
+          </div>
+          <div class="hint-box hint" id="readingHintBox"><div class="hint-label">Hint</div><p id="readingHintText"></p></div>
+          <div class="hint-box step" id="readingStepBox"><div class="hint-label">Try this</div><p id="readingStepText"></p>
+            <label for="readingTry" style="margin-top:10px">Write your idea in your own words:</label>
+            <textarea id="readingTry" placeholder="I think… because in the text it says…"></textarea>
+            <button class="btn btn-primary" id="readingCheck" style="margin-top:10px">Check my idea</button>
+          </div>
+          <div class="hint-box good" id="readingResultBox"><p id="readingResultText" style="margin:0"></p></div>
+        </div>
+
+        <!-- LANGUAGE -->
+        <div data-panel="language" hidden>
+          <label for="langInput">Type the word or sentence you’re working on</label>
+          <textarea id="langInput" placeholder="e.g. a spelling, a sentence to fix, or a word you need in a sentence…"></textarea>
+          <div class="helper-actions">
+            <button class="btn btn-amber" id="langHintBtn">Give me a hint</button>
+            <button class="btn btn-ghost" id="langStepBtn" disabled>Show me a step</button>
+          </div>
+          <div class="hint-box hint" id="langHintBox"><div class="hint-label">Hint</div><p id="langHintText"></p></div>
+          <div class="hint-box step" id="langStepBox"><div class="hint-label">Step by step</div><p id="langStepText"></p>
+            <label for="langTry" style="margin-top:10px">Now you try — rewrite it here:</label>
+            <textarea id="langTry" placeholder="Write your improved version…"></textarea>
+            <button class="btn btn-primary" id="langCheck" style="margin-top:10px">Check my try</button>
+          </div>
+          <div class="hint-box good" id="langResultBox"><p id="langResultText" style="margin:0"></p></div>
+        </div>
+
+        <!-- OTHER -->
+        <div data-panel="other" hidden>
+          <label for="otherInput">What are you stuck on?</label>
+          <textarea id="otherInput" placeholder="e.g. I don’t understand why the seasons change, or I have to learn these science words…"></textarea>
+          <div class="helper-actions">
+            <button class="btn btn-amber" id="otherHintBtn">Give me a hint</button>
+            <button class="btn btn-ghost" id="otherStepBtn" disabled>Break it down for me</button>
+          </div>
+          <div class="hint-box hint" id="otherHintBox"><div class="hint-label">Hint</div><p id="otherHintText"></p></div>
+          <div class="hint-box step" id="otherStepBox"><div class="hint-label">Small steps</div><p id="otherStepText"></p>
+            <label for="otherTry" style="margin-top:10px">Say it back in your own words:</label>
+            <textarea id="otherTry" placeholder="In my own words, this means…"></textarea>
+            <button class="btn btn-primary" id="otherCheck" style="margin-top:10px">Check my understanding</button>
+          </div>
+          <div class="hint-box good" id="otherResultBox"><p id="otherResultText" style="margin:0"></p></div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span><strong>Study Buddy</strong> — made to help you learn, not just finish.</span>
+    <span>Tip: do the hardest homework first, while your brain is freshest.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},2600); }
+  function todayStr(d){ d=d||new Date(); var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), da=String(d.getDate()).padStart(2,'0'); return y+'-'+m+'-'+da; }
+  function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return todayStr(d); }
+  function fmtDate(str){
+    var parts=str.split('-'); var d=new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var today=todayStr(), tom=addDays(1);
+    if(str===today) return 'Due today';
+    if(str===tom) return 'Due tomorrow';
+    return 'Due ' + d.toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'});
+  }
+  function bucket(str){
+    var today=todayStr(), tom=addDays(1);
+    if(str < today) return 'overdue';
+    if(str===today) return 'today';
+    if(str===tom) return 'tomorrow';
+    return 'upcoming';
+  }
+
+  /* ---------- PLANNER ---------- */
+  var tasks=[]; var idCounter=1;
+  var selectedSubject='Maths'; var selectedWhen='today';
+
+  $$('#subjectChips .chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      $$('#subjectChips .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+      ch.setAttribute('aria-pressed','true'); selectedSubject=ch.getAttribute('data-subject');
+    });
+  });
+  $$('#quickDue button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#quickDue button').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active'); selectedWhen=b.getAttribute('data-when');
+      $('#dateWrap').style.display = selectedWhen==='pick' ? 'block' : 'none';
+      if(selectedWhen==='pick' && !$('#taskDate').value) $('#taskDate').value = addDays(2);
+    });
+  });
+
+  function render(){
+    var list=$('#taskList'); list.innerHTML='';
+    var todo=tasks.filter(function(t){return !t.done}).length;
+    var done=tasks.filter(function(t){return t.done}).length;
+    $('#statTodo').textContent=todo; $('#statDone').textContent=done;
+    var total=tasks.length;
+    var pct = total? Math.round(done/total*100):0;
+    $('#progressBar').style.width=pct+'%';
+    $('#progressText').textContent = total===0 ? 'Add your first piece of homework to get started.' : (done===total ? 'All done — brilliant work! 🎉' : done+' of '+total+' finished ('+pct+'%). Keep going!');
+    if(total===0){
+      list.innerHTML='<div class="empty" style="margin-top:18px"><b>Nothing here yet</b>Add homework above and it will appear here, sorted by due date.</div>';
+      return;
+    }
+    var groups=[
+      {key:'overdue', label:'⚠️ Overdue', cls:'overdue'},
+      {key:'today', label:'Due today', cls:''},
+      {key:'tomorrow', label:'Due tomorrow', cls:''},
+      {key:'upcoming', label:'Coming up', cls:''},
+      {key:'done', label:'Finished ✓', cls:''}
+    ];
+    groups.forEach(function(g){
+      var items = g.key==='done' ? tasks.filter(function(t){return t.done}) : tasks.filter(function(t){return !t.done && bucket(t.due)===g.key});
+      items.sort(function(a,b){return a.due<b.due?-1:1});
+      if(!items.length) return;
+      var wrap=document.createElement('div'); wrap.className='group '+g.cls;
+      wrap.innerHTML='<div class="group-head"><h3>'+g.label+'</h3><span class="count">'+items.length+'</span></div>';
+      items.forEach(function(t){
+        var row=document.createElement('div'); row.className='task'+(t.done?' done':'');
+        var subjClass=t.subject.toLowerCase();
+        row.innerHTML='<button class="check '+(t.done?'checked':'')+'" aria-label="Mark done">'+(t.done?'✓':'')+'</button>'+
+          '<div class="task-main"><div class="task-title"></div><div class="meta"><span class="pill '+subjClass+'">'+t.subject+'</span><span class="pill due">'+fmtDate(t.due)+'</span></div></div>'+
+          '<button class="del" aria-label="Delete homework">×</button>';
+        row.querySelector('.task-title').textContent=t.title;
+        row.querySelector('.check').addEventListener('click', function(){ t.done=!t.done; render(); if(t.done) toast('Nice work — one finished! 🎉'); });
+        row.querySelector('.del').addEventListener('click', function(){ tasks=tasks.filter(function(x){return x.id!==t.id}); render(); });
+        wrap.appendChild(row);
+      });
+      list.appendChild(wrap);
+    });
+  }
+
+  $('#addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var title=$('#taskTitle').value.trim();
+    if(!title){ toast('Type what the homework is first'); return; }
+    var due = selectedWhen==='today'? todayStr() : selectedWhen==='tomorrow'? addDays(1) : ($('#taskDate').value||todayStr());
+    tasks.push({id:idCounter++, title:title, subject:selectedSubject, due:due, done:false});
+    $('#taskTitle').value=''; render(); toast('Added — you’ve got this!');
+    document.getElementById('taskList').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  render();
+
+  /* ---------- TIMER ---------- */
+  var totalSeconds=25*60, remaining=totalSeconds, timerId=null, running=false, studiedMinutes=0;
+  var CIRC=527.8;
+  function drawTimer(){
+    var m=Math.floor(remaining/60), s=remaining%60;
+    $('#timeText').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('#ringFg').style.strokeDashoffset = String(CIRC * (1 - (totalSeconds? remaining/totalSeconds : 0)));
+    $('#timeLabel').textContent = running ? 'Focusing…' : (remaining===totalSeconds ? 'Ready' : (remaining===0?'Done!':'Paused'));
+    $('#timerToggle').textContent = running ? '⏸ Pause' : (remaining===0 ? '▶ Start again' : '▶ Start focusing');
+  }
+  function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} running=false; }
+  $('#timerToggle').addEventListener('click', function(){
+    if(running){ stopTimer(); drawTimer(); return; }
+    if(remaining===0){ remaining=totalSeconds; }
+    running=true; drawTimer();
+    timerId=setInterval(function(){
+      remaining--;
+      if(remaining<=0){ remaining=0; stopTimer(); var mins=Math.round(totalSeconds/60); studiedMinutes+=mins; $('#statMinutes').textContent=studiedMinutes+' min'; toast('Time’s up — great focusing! You studied '+mins+' minutes ⏱️'); }
+      drawTimer();
+    },1000);
+  });
+  $('#timerReset').addEventListener('click', function(){ stopTimer(); remaining=totalSeconds; drawTimer(); });
+  $$('#presets button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#presets button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+      stopTimer(); totalSeconds=+b.getAttribute('data-mins')*60; remaining=totalSeconds; drawTimer();
+    });
+  });
+  drawTimer();
+
+  /* ---------- HELPER TABS ---------- */
+  $$('#helperTabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#helperTabs button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+      var tab=b.getAttribute('data-tab');
+      $$('[data-panel]').forEach(function(p){ p.hidden = p.getAttribute('data-panel')!==tab; });
+    });
+  });
+
+  /* ---------- MATHS HELPER ---------- */
+  var mathState={a:null,b:null,op:null,answer:null,hintIdx:0,stepIdx:0,tried:false};
+  function parseMath(raw){
+    var s=(raw||'').replace(/,/g,'').trim().replace(/×/g,'x').replace(/÷/g,'/').replace(/−/g,'-');
+    var m=s.match(/^(-?\d+(?:\.\d+)?)\s*([+\-x*\/])\s*(-?\d+(?:\.\d+)?)$/);
+    if(!m) return null;
+    var a=parseFloat(m[1]), op=m[2], b=parseFloat(m[3]);
+    if(op==='*') op='x';
+    var ans = op==='+'? a+b : op==='-'? a-b : op==='x'? a*b : (b!==0? a/b : null);
+    if(ans===null) return null;
+    return {a:a,b:b,op:op,answer:ans};
+  }
+  function mathHints(p){
+    if(p.op==='+') return [
+      'Line the numbers up by place value — ones under ones, tens under tens. Start adding from the ones column.',
+      'Add the ones first: what is '+(p.a%10)+' + '+(p.b%10)+'? If it is 10 or more, you will need to carry a ten.',
+      'Now add the tens (and hundreds if there are any) — and don’t forget anything you carried.'
+    ];
+    if(p.op==='-') return [
+      'Start with the ones column. Is the top ones digit big enough to take away the bottom one?',
+      'If the top number is too small, borrow a ten from the tens column — that makes the ones digit 10 bigger.',
+      'Work left column by column, and check at the end by adding your answer to '+p.b+' — you should get back to '+p.a+'.'
+    ];
+    if(p.op==='x') return [
+      'Break the bigger number apart. Try '+p.a+' × '+p.b+' as ('+Math.floor(p.a/10)*10+' × '+p.b+') + ('+(p.a%10)+' × '+p.b+') — or swap the numbers if that looks easier.',
+      'Times tables help here: say the '+p.b+' times table out loud until you get close.',
+      'Multiplication is repeated addition — '+p.a+' × '+p.b+' is '+p.b+' added to itself '+p.a+' times (for small numbers, draw groups or dots to see it).'
+    ];
+    return [
+      'Division is the opposite of multiplication. Ask: “'+p.b+' times what makes '+p.a+'?”',
+      'Say the '+p.b+' times table: '+p.b+', '+(p.b*2)+', '+(p.b*3)+', '+(p.b*4)+'… until you reach (or pass) '+p.a+'.',
+      'You can also think of it as sharing: share '+p.a+' things equally into '+p.b+' groups — how many land in each group?'
+    ];
+  }
+  function mathSteps(p){
+    if(p.op==='x'){
+      var tens=Math.floor(p.a/10)*10, ones=p.a%10;
+      if(tens>0 && ones>0) return ['Step 1: '+tens+' × '+p.b+' = '+(tens*p.b), 'Step 2: '+ones+' × '+p.b+' = '+(ones*p.b), 'Step 3: Add them: '+(tens*p.b)+' + '+(ones*p.b)+' = '+p.answer];
+      return ['Use the times table: count in '+p.b+'s, '+p.a+' times, and you land on '+p.answer+'.'];
+    }
+    if(p.op==='/') return ['We need '+p.b+' × ? = '+p.a+'.', 'Count in '+p.b+'s: keep going until you hit '+p.a+'.', 'You land on '+p.a+' after '+p.answer+' jumps — so '+p.a+' ÷ '+p.b+' = '+p.answer+'.'];
+    if(p.op==='+') return ['Add the ones: '+(p.a%10)+' + '+(p.b%10)+' (carry if it passes 9).','Add the tens and hundreds in the same way, including anything carried.','Put it together: '+p.a+' + '+p.b+' = '+p.answer+'.'];
+    return ['Take away the ones first (borrow a ten if you need to).','Then take away the tens and hundreds.','So '+p.a+' − '+p.b+' = '+p.answer+'. Check: '+p.answer+' + '+p.b+' = '+p.a+' ✓'];
+  }
+  function fmtNum(n){ return Math.round(n*100)/100; }
+  $('#mathHintBtn').addEventListener('click', function(){
+    var p=parseMath($('#mathInput').value);
+    if(!p){ toast('Try a problem like 48 ÷ 6 or 17 × 4'); $('#mathHintBox').classList.add('show'); $('#mathHintText').textContent='Type it like this: a number, then + − × or ÷, then another number. Example: 136 + 289'; return; }
+    mathState={a:p.a,b:p.b,op:p.op,answer:p.answer,hintIdx:0,stepIdx:0,tried:false};
+    $('#mathHintText').textContent=mathHints(p)[0];
+    $('#mathHintBox').classList.add('show'); $('#mathStepBox').classList.remove('show'); $('#mathResultBox').classList.remove('show');
+    $('#mathStepBtn').disabled=false; $('#mathReveal').disabled=true; $('#mathTryWrap').style.display='none';
+  });
+  $('#mathStepBtn').addEventListener('click', function(){
+    if(mathState.answer===null) return;
+    var hints=mathHints(mathState), steps=mathSteps(mathState);
+    if(mathState.hintIdx < hints.length-1){
+      mathState.hintIdx++; $('#mathHintText').textContent=hints[mathState.hintIdx]; $('#mathHintBox').classList.add('show');
+      if(mathState.hintIdx===hints.length-1){ $('#mathTryWrap').style.display='block'; }
+      return;
+    }
+    if(mathState.stepIdx < steps.length){
+      $('#mathStepText').textContent=steps.slice(0, mathState.stepIdx+1).join('  •  ');
+      $('#mathStepBox').classList.add('show'); mathState.stepIdx++;
+      $('#mathTryWrap').style.display='block';
+      if(mathState.stepIdx>=steps.length) $('#mathStepBtn').textContent='That’s all the steps — now try it';
+    }
+  });
+  $('#mathCheck').addEventListener('click', function(){
+    if(mathState.answer===null){ toast('Get a hint for your problem first'); return; }
+    var val=parseFloat(($('#mathTry').value||'').replace(',','.'));
+    mathState.tried=true; $('#mathReveal').disabled=false;
+    $('#mathResultBox').classList.add('show');
+    if(!isNaN(val) && Math.abs(val-mathState.answer)<0.001){
+      $('#mathResultText').innerHTML='<strong>🎉 You got it!</strong> '+mathState.a+' '+(mathState.op==='x'?'×':mathState.op==='/'?'÷':mathState.op)+' '+mathState.b+' = '+fmtNum(mathState.answer)+'. You worked that out yourself — that’s real learning.';
+    } else if(isNaN(val)){
+      $('#mathResultText').textContent='Type a number as your answer, then press Check again.';
+    } else {
+      $('#mathResultText').textContent='Not quite — and that’s okay, mistakes are how we learn. Look back at the steps above, try once more, and check again. You’re close.';
+    }
+  });
+  $('#mathReveal').addEventListener('click', function(){
+    if(!mathState.tried){ toast('Have a try first — then you can see the full answer'); return; }
+    $('#mathResultBox').classList.add('show');
+    $('#mathResultText').innerHTML='<strong>Full worked answer:</strong> '+mathSteps(mathState).join(' ')+' <strong>Answer: '+fmtNum(mathState.answer)+'</strong>. Now cover it up and try a similar one on your own.';
+  });
+
+  /* ---------- READING HELPER ---------- */
+  var readingStep=0;
+  var readingHints=[
+    'Don’t look for the answer straight away. Read the text twice — first just to enjoy it, then slowly, looking for clue words that match the question.',
+    'Find the important words in the question (names, feelings, places) and hunt for those same ideas in the text. The answer is usually hiding right next to them.',
+    'Use this sentence starter: “I think… because in the text it says…” — pointing to words in the text makes your answer strong.'
+  ];
+  var readingSteps=[
+    'Step 1: Underline (in your head) 2 or 3 words in the text that you think matter most.',
+    'Step 2: Ask yourself — is this mostly about a person, a place, a problem, or a feeling? Pick one.',
+    'Step 3: Put it in one short sentence in your own words below. Don’t copy the text — say it your way.'
+  ];
+  $('#readingHintBtn').addEventListener('click', function(){
+    if(!$('#readingInput').value.trim()){ toast('Paste a sentence or paragraph first'); return; }
+    readingStep=0; $('#readingHintText').textContent=readingHints[0]; $('#readingHintBox').classList.add('show'); $('#readingStepBtn').disabled=false; $('#readingResultBox').classList.remove('show');
+  });
+  $('#readingStepBtn').addEventListener('click', function(){
+    if(readingStep < readingHints.length-1 && !$('#readingStepBox').classList.contains('show')){ /* move through hints first */ }
+    if(readingStep < readingSteps.length){
+      $('#readingStepText').childNodes[0].textContent=readingSteps.slice(0, readingStep+1).join(' ');
+      // simpler: set first text node via innerHTML rebuild keeps controls; use a span approach:
+      $('#readingStepBox').classList.add('show'); readingStep++;
+    }
+  });
+  // Fix reading step text handling: prepend a dedicated paragraph
+  (function(){ var box=$('#readingStepBox'); var p=document.createElement('p'); p.id='readingStepPara'; box.insertBefore(p, box.children[1]); })();
+  $('#readingStepBtn').addEventListener('click', function(){ $('#readingStepPara').textContent=readingSteps.slice(0, Math.max(1,readingStep)).join(' '); });
+  $('#readingCheck').addEventListener('click', function(){
+    var v=$('#readingTry').value.trim();
+    $('#readingResultBox').classList.add('show');
+    if(v.length<12){ $('#readingResultText').textContent='Try a little more — write a full sentence. Start with “I think…” and add “because…” with a clue from the text.'; return; }
+    var hasBecause=/because|it says|the text/i.test(v);
+    $('#readingResultText').innerHTML= hasBecause ? '<strong>Strong work!</strong> You gave your idea <em>and</em> backed it up with the text — that’s exactly what good readers do. Read it once more and check it answers the whole question.' : '<strong>Good start!</strong> Now make it even stronger: add “because in the text it says…” and copy or point to the clue words that prove it.';
+  });
+
+  /* ---------- LANGUAGE HELPER ---------- */
+  var langStep=0;
+  var langHints=[
+    'Say it out loud, slowly. Your ears catch a lot of mistakes your eyes miss — if it sounds clunky, it probably needs fixing.',
+    'For a spelling: clap the sounds or chunks (like “be-cause”, “to-mor-row”). Write one chunk at a time instead of the whole word at once.',
+    'Check the basics in this order: capital letter at the start, full stop / question mark at the end, and does every word earn its place?'
+  ];
+  var langSteps=[
+    'Step 1: Read it backwards, word by word — this makes spelling mistakes jump out.',
+    'Step 2: Circle (in your head) any word you’re not sure about and try a different spelling next to it. Which one looks right?',
+    'Step 3: Rewrite the whole thing neatly below, with your fixes in.'
+  ];
+  $('#langHintBtn').addEventListener('click', function(){
+    if(!$('#langInput').value.trim()){ toast('Type a word or sentence first'); return; }
+    langStep=0; $('#langHintText').textContent=langHints[0]; $('#langHintBox').classList.add('show'); $('#langStepBtn').disabled=false; $('#langResultBox').classList.remove('show');
+    var box=$('#langStepBox'); if(!document.getElementById('langStepPara')){ var p=document.createElement('p'); p.id='langStepPara'; box.insertBefore(p, box.children[1]); }
+  });
+  $('#langStepBtn').addEventListener('click', function(){
+    if(langStep < langHints.length && langStep>0){ $('#langHintText').textContent=langHints[Math.min(langStep, langHints.length-1)]; }
+    langStep++;
+    $('#langStepBox').classList.add('show');
+    var para=document.getElementById('langStepPara'); if(para) para.textContent=langSteps.slice(0, Math.min(langStep, langSteps.length)).join(' ');
+  });
+  $('#langCheck').addEventListener('click', function(){
+    var v=$('#langTry').value.trim(); $('#langResultBox').classList.add('show');
+    if(v.length<3){ $('#langResultText').textContent='Write your improved version above first, then check it.'; return; }
+    var startsCap=/^[A-Z“"]/.test(v); var endsPunct=/[.!?]$/.test(v);
+    var msg='<strong>Nice effort rewriting it yourself!</strong> ';
+    msg+= startsCap ? '✓ Starts with a capital. ' : 'Check: does it start with a capital letter? ';
+    msg+= endsPunct ? '✓ Ends with punctuation. ' : 'Check: does it end with a full stop, ? or ! ? ';
+    msg+='Read your version out loud once more — if it sounds right and looks right, you’re done.';
+    $('#langResultText').innerHTML=msg;
+  });
+
+  /* ---------- OTHER HELPER ---------- */
+  var otherStep=0;
+  var otherHints=[
+    'Break the big confusing thing into tiny pieces. You don’t have to understand all of it at once — just the first little piece.',
+    'Ask: “What do I already know that is a bit like this?” Linking new learning to something familiar makes it stick.',
+    'Draw it! A quick sketch, diagram or mind-map often explains what words can’t.'
+  ];
+  var otherSteps=[
+    'Step 1: Write down the one word or idea that confuses you most.',
+    'Step 2: Find just that piece in your book or notes and read only that bit, slowly, twice.',
+    'Step 3: Explain it out loud as if you were teaching a friend — if you can teach it, you know it. Try writing it below.'
+  ];
+  $('#otherHintBtn').addEventListener('click', function(){
+    if(!$('#otherInput').value.trim()){ toast('Tell me what you’re stuck on first'); return; }
+    otherStep=0; $('#otherHintText').textContent=otherHints[0]; $('#otherHintBox').classList.add('show'); $('#otherStepBtn').disabled=false; $('#otherResultBox').classList.remove('show');
+    var box=$('#otherStepBox'); if(!document.getElementById('otherStepPara')){ var p=document.createElement('p'); p.id='otherStepPara'; box.insertBefore(p, box.children[1]); }
+  });
+  $('#otherStepBtn').addEventListener('click', function(){
+    otherStep++;
+    if(otherStep<=otherHints.length){ $('#otherHintText').textContent=otherHints[Math.min(otherStep-1, otherHints.length-1)]; }
+    $('#otherStepBox').classList.add('show');
+    var para=document.getElementById('otherStepPara'); if(para) para.textContent=otherSteps.slice(0, Math.min(otherStep, otherSteps.length)).join(' ');
+  });
+  $('#otherCheck').addEventListener('click', function(){
+    var v=$('#otherTry').value.trim(); $('#otherResultBox').classList.add('show');
+    if(v.length<15){ $('#otherResultText').textContent='Give it a bigger try — write 1–2 sentences in your own words. Teaching it in your own words is the best test.'; return; }
+    $('#otherResultText').innerHTML='<strong>That’s the way!</strong> Putting it in your own words is real understanding, not copying. If any part still feels fuzzy, go back to that one piece and repeat the steps — you’ve got this.';
+  });
+})();
+</script>
+</body>
+</html>
