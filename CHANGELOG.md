@@ -2,6 +2,10 @@
 
 All notable changes to Study Buddy are listed here, newest version first.
 
+## v1.4 - 2026-12-05
+
+- Fixed the page scrolling horizontally on phones. The page should never scroll sideways, on website or phone.
+
 ## v1.3 - 2026-12-05
 
 - Added version number and changelog at the bottom of the page.
