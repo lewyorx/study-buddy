@@ -326,3 +326,30 @@
     $('#otherResultText').innerHTML='<strong>That’s the way!</strong> Putting it in your own words is real understanding, not copying. If any part still feels fuzzy, go back to that one piece and repeat the steps — you’ve got this.';
   });
 })();
+
+/* Page view / visitor counter. Free Abacus counter, no account or backend.
+   Page views count every load. Visitors count once per browser.
+   Numbers are a fun stat, not accurate analytics. */
+(function(){
+  var el = document.getElementById('counter');
+  if(!el) return;
+  var NS = 'lewyorx-github-io-study-buddy';
+  var API = 'https://abacus.jasoncameron.dev';
+  function hit(key){ return fetch(API + '/hit/' + NS + '/' + key, {cache:'no-store'}).then(function(r){ return r.json(); }); }
+  function get(key){ return fetch(API + '/get/' + NS + '/' + key, {cache:'no-store'}).then(function(r){ return r.json(); }); }
+  var isNewVisitor = false;
+  try {
+    isNewVisitor = !localStorage.getItem('study-buddy-visited-v1');
+    if(isNewVisitor) localStorage.setItem('study-buddy-visited-v1', '1');
+  } catch(e) {}
+  Promise.all([
+    hit('pageviews'),
+    isNewVisitor ? hit('visitors') : get('visitors')
+  ]).then(function(results){
+    var views = results[0] && results[0].value;
+    var visitors = results[1] && results[1].value;
+    if(typeof views !== 'number' || typeof visitors !== 'number') return;
+    el.textContent = views + (views === 1 ? ' page view' : ' page views') +
+      ' by ' + visitors + (visitors === 1 ? ' visitor' : ' visitors');
+  }).catch(function(){});
+})();
