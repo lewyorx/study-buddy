@@ -2,6 +2,10 @@
 
 All notable changes to Study Buddy are listed here, newest version first.
 
+## v1.5 - 2026-12-06
+
+- Added a share preview, so posting the link shows a title, description, and picture card.
+
 ## v1.4 - 2026-12-05
 
 - Fixed the page scrolling horizontally on phones. The page should never scroll sideways, on website or phone.
