@@ -12,6 +12,7 @@ Live site: https://lewyorx.github.io/study-buddy/
 - `css/styles.css` - styles
 - `js/app.js` - planner, timer, and Stuck helper logic
 - `CHANGELOG.md` - version history, newest version first
+- `assets/share-preview.png` - picture shown when the link is posted
 
 ## Saving
 
