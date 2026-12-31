@@ -2,6 +2,10 @@
 
 All notable changes to Study Buddy are listed here, newest version first.
 
+## v1.6 - 2026-12-31
+
+- Reset the visitor counter to 2 people. New browsers will still add to it.
+
 ## v1.5 - 2026-12-06
 
 - Added a share preview, so posting the link shows a title, description, and picture card.
