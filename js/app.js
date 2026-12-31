@@ -334,6 +334,9 @@
   var el = document.getElementById('counter');
   if(!el) return;
   var NS = 'lewyorx-github-io-study-buddy';
+  /* Reset 2026-12-31: raw counter was 10 browsers, displayed as 2 people.
+     New browsers still add +1; existing browsers do not recount. */
+  var VISITOR_OFFSET = -8;
   var API = 'https://abacus.jasoncameron.dev';
   function hit(key){ return fetch(API + '/hit/' + NS + '/' + key, {cache:'no-store'}).then(function(r){ return r.json(); }); }
   function get(key){ return fetch(API + '/get/' + NS + '/' + key, {cache:'no-store'}).then(function(r){ return r.json(); }); }
@@ -347,7 +350,7 @@
     isNewVisitor ? hit('visitors') : get('visitors')
   ]).then(function(results){
     var views = results[0] && results[0].value;
-    var visitors = results[1] && results[1].value;
+    var visitors = results[1] && typeof results[1].value === 'number' ? Math.max(0, results[1].value + VISITOR_OFFSET) : null;
     if(typeof views !== 'number' || typeof visitors !== 'number') return;
     el.textContent = views + (views === 1 ? ' page view' : ' page views') +
       ' by ' + visitors + (visitors === 1 ? ' visitor' : ' visitors');
